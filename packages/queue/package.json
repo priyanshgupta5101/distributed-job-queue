@@ -1,0 +1,20 @@
+{
+  "name": "@job-queue/queue",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc -w"
+  },
+  "dependencies": {
+    "ioredis": "^5.3.2",
+    "@job-queue/database": "*",
+    "@job-queue/config": "*",
+    "@job-queue/logger": "*",
+    "@job-queue/telemetry": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

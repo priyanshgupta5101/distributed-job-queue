@@ -1,0 +1,17 @@
+{
+  "name": "@job-queue/logger",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc -w"
+  },
+  "dependencies": {
+    "pino": "^8.19.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/pino": "^7.0.5"
+  }
+}

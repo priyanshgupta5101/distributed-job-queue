@@ -1,0 +1,27 @@
+{
+  "name": "@job-queue/api",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "fastify": "^4.26.0",
+    "fastify-plugin": "^4.5.1",
+    "@fastify/swagger": "^8.14.0",
+    "@fastify/swagger-ui": "^3.0.0",
+    "@fastify/cors": "^9.0.1",
+    "@job-queue/queue": "*",
+    "@job-queue/database": "*",
+    "@job-queue/config": "*",
+    "@job-queue/logger": "*",
+    "@job-queue/validation": "*",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "ts-node-dev": "^2.0.0",
+    "@types/node": "^20.0.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "distributed-job-queue",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\"",
+    "dev:api": "npm run dev --workspace=@job-queue/api",
+    "dev:worker": "npm run dev --workspace=@job-queue/worker",
+    "dev:scheduler": "npm run dev --workspace=@job-queue/scheduler",
+    "dev:dashboard": "npm run dev --workspace=@job-queue/dashboard"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "prettier": "^3.2.0"
+  }
+}

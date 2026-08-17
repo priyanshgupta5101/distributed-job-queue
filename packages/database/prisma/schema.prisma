@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_URL")
+}
+
+model JobState {
+  id             String    @id @default(uuid())
+  queue          String
+  type           String
+  payload        Json
+  priority       Int       @default(5)
+  status         String    @default("PENDING") // PENDING, SCHEDULED, QUEUED, PROCESSING, COMPLETED, FAILED, RETRYING, CANCELLED, DEAD_LETTER
+  attempts       Int       @default(0)
+  maxAttempts    Int       @default(3)
+  availableAt    DateTime  @default(now())
+  scheduledAt    DateTime?
+  startedAt      DateTime?
+  completedAt    DateTime?
+  failedAt       DateTime?
+  timeout        Int       @default(30000) // ms
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  workerId       String?
+  lastError      String?
+  idempotencyKey String?   @unique
+
+  @@index([queue, status, priority, availableAt])
+  @@index([status, availableAt])
+  @@index([workerId])
+}
+
+model DeadLetter {
+  id          String   @id @default(uuid())
+  jobId       String   @unique
+  queue       String
+  type        String
+  payload     Json
+  failedAt    DateTime @default(now())
+  lastError   String?
+  createdAt   DateTime @default(now())
+}
